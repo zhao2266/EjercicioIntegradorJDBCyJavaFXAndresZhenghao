@@ -1,5 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ChoiceBox?>
@@ -12,57 +11,67 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="650.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tracker.controller.ListadoController">
-
+<BorderPane prefHeight="680.0" prefWidth="1120.0"
+            xmlns="http://javafx.com/javafx/24"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.tracker.controller.ListadoController">
     <top>
         <VBox spacing="10">
-            <padding>
-                <Insets bottom="10" left="10" right="10" top="10" />
-            </padding>
             <children>
-                <Label text="Candidaturas" />
-
-                <HBox spacing="10">
+                <HBox spacing="10" styleClass="top-bar">
                     <children>
-                        <TextField fx:id="txtTitulo" promptText="Título" />
-                        <ChoiceBox fx:id="cmbEmpresa" />
-                        <ChoiceBox fx:id="cmbEstado" />
-                        <TextField fx:id="txtSalarioMinimo" promptText="Salario mínimo" />
-                        <DatePicker fx:id="dpDesde" />
-                        <Button onAction="#filtrar" text="Filtrar" />
-                        <Button onAction="#limpiar" text="Limpiar" />
+                        <Label styleClass="app-title" text="Tracker de Candidaturas v3.0"/>
+                        <Button mnemonicParsing="false" onAction="#irEmpresas" styleClass="secondary" text="Empresas"/>
+                        <Button mnemonicParsing="false" onAction="#irContactos" styleClass="secondary" text="Contactos"/>
+                        <Button mnemonicParsing="false" onAction="#irEstadisticas" styleClass="secondary" text="Estadísticas"/>
                     </children>
                 </HBox>
+                <VBox spacing="8">
+                    <padding>
+                        <Insets bottom="6" left="12" right="12" top="6"/>
+                    </padding>
+                    <children>
+                        <Label styleClass="section-title" text="Candidaturas"/>
+                        <HBox spacing="10">
+                            <children>
+                                <TextField fx:id="txtTitulo" promptText="Buscar por título"/>
+                                <ChoiceBox fx:id="cmbEmpresa"/>
+                                <ChoiceBox fx:id="cmbEstado"/>
+                                <TextField fx:id="txtSalarioMinimo" promptText="Salario mínimo"/>
+                                <DatePicker fx:id="dpDesde"/>
+                                <Button mnemonicParsing="false" onAction="#filtrar" text="Filtrar"/>
+                                <Button mnemonicParsing="false" onAction="#limpiar" styleClass="secondary" text="Limpiar"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
             </children>
         </VBox>
     </top>
-
     <center>
         <TableView fx:id="tablaOfertas">
             <columns>
-                <TableColumn fx:id="colTitulo" prefWidth="300.0" text="Título" />
-                <TableColumn fx:id="colEmpresa" prefWidth="200.0" text="Empresa" />
-                <TableColumn fx:id="colEstado" prefWidth="140.0" text="Estado" />
-                <TableColumn fx:id="colFecha" prefWidth="140.0" text="Fecha" />
-                <TableColumn fx:id="colSalario" prefWidth="140.0" text="Salario" />
+                <TableColumn fx:id="colTitulo" prefWidth="310.0" text="Título"/>
+                <TableColumn fx:id="colEmpresa" prefWidth="210.0" text="Empresa"/>
+                <TableColumn fx:id="colEstado" prefWidth="140.0" text="Estado"/>
+                <TableColumn fx:id="colFecha" prefWidth="150.0" text="Fecha postulación"/>
+                <TableColumn fx:id="colSalario" prefWidth="140.0" text="Salario"/>
             </columns>
         </TableView>
     </center>
-
     <bottom>
         <HBox spacing="10">
             <padding>
-                <Insets bottom="10" left="10" right="10" top="10" />
+                <Insets bottom="12" left="12" right="12" top="10"/>
             </padding>
             <children>
-                <Button onAction="#nueva" text="Nueva" />
-                <Button onAction="#editar" text="Editar" />
-                <Button onAction="#verDetalle" text="Detalle" />
-                <Button onAction="#borrar" text="Borrar" />
-                <ChoiceBox fx:id="cmbNuevoEstado" />
-                <Button onAction="#cambiarEstado" text="Cambiar estado" />
-                <Button onAction="#importar" text="Importar CSV" />
-                <Button onAction="#irEmpresas" text="Empresas" />
+                <Button mnemonicParsing="false" onAction="#nueva" text="Nueva"/>
+                <Button fx:id="btnEditar" mnemonicParsing="false" onAction="#editar" text="Editar"/>
+                <Button fx:id="btnDetalle" mnemonicParsing="false" onAction="#verDetalle" text="Detalle"/>
+                <Button fx:id="btnBorrar" mnemonicParsing="false" onAction="#borrar" styleClass="danger" text="Borrar"/>
+                <ChoiceBox fx:id="cmbNuevoEstado"/>
+                <Button fx:id="btnCambiarEstado" mnemonicParsing="false" onAction="#cambiarEstado" text="Cambiar estado"/>
+                <Button mnemonicParsing="false" onAction="#importar" styleClass="secondary" text="Importar CSV"/>
             </children>
         </HBox>
     </bottom>
