@@ -23,25 +23,44 @@ import java.time.LocalDate;
 
 public class DetalleController {
 
-    @FXML private Label lblTitulo;
-    @FXML private Label lblEstado;
-    @FXML private Label lblFecha;
-    @FXML private Label lblSalario;
-    @FXML private Label lblEnlace;
-    @FXML private Label lblDescripcion;
-    @FXML private Label lblNotas;
-    @FXML private Label lblEmpresa;
-    @FXML private Label lblSector;
-    @FXML private Label lblWeb;
-    @FXML private TableView<Entrevista> tablaEntrevistas;
-    @FXML private TableColumn<Entrevista, LocalDate> colFecha;
-    @FXML private TableColumn<Entrevista, String> colTipo;
-    @FXML private TableColumn<Entrevista, String> colResultado;
-    @FXML private DatePicker dpFecha;
-    @FXML private ChoiceBox<String> cmbTipo;
-    @FXML private ChoiceBox<String> cmbResultado;
-    @FXML private TextArea txtNotas;
-    @FXML private Button btnGuardarEntrevista;
+    @FXML
+    private Label lblTitulo;
+    @FXML
+    private Label lblEstado;
+    @FXML
+    private Label lblFecha;
+    @FXML
+    private Label lblSalario;
+    @FXML
+    private Label lblEnlace;
+    @FXML
+    private Label lblDescripcion;
+    @FXML
+    private Label lblNotas;
+    @FXML
+    private Label lblEmpresa;
+    @FXML
+    private Label lblSector;
+    @FXML
+    private Label lblWeb;
+    @FXML
+    private TableView<Entrevista> tablaEntrevistas;
+    @FXML
+    private TableColumn<Entrevista, LocalDate> colFecha;
+    @FXML
+    private TableColumn<Entrevista, String> colTipo;
+    @FXML
+    private TableColumn<Entrevista, String> colResultado;
+    @FXML
+    private DatePicker dpFecha;
+    @FXML
+    private ChoiceBox<String> cmbTipo;
+    @FXML
+    private ChoiceBox<String> cmbResultado;
+    @FXML
+    private TextArea txtNotas;
+    @FXML
+    private Button btnGuardarEntrevista;
 
     private final EntrevistaService entrevistaService = new EntrevistaService();
     private final ObservableList<Entrevista> entrevistas = FXCollections.observableArrayList();

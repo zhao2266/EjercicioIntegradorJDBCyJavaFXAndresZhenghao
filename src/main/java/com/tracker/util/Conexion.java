@@ -15,7 +15,7 @@ public class Conexion {
 
     private static Properties cargarConfiguracion() {
         Properties propiedades = new Properties();
-        try (InputStream entrada = Conexion.class.getResourceAsStream("/config.properties")) {
+        try (InputStream entrada = Conexion.class.getResourceAsStream("/com/tracker/config.properties")) {
             propiedades.load(entrada);
         } catch (IOException e) {
             throw new IllegalStateException("No se pudo leer config.properties", e);
@@ -32,7 +32,7 @@ public class Conexion {
 
     public static void crearEsquema() throws SQLException, IOException {
         String script;
-        try (InputStream entrada = Conexion.class.getResourceAsStream("/schema.sql")) {
+        try (InputStream entrada = Conexion.class.getResourceAsStream("/com/tracker/schema.sql")) {
             script = new String(entrada.readAllBytes(), StandardCharsets.UTF_8);
         }
         try (Connection conexion = obtener(); Statement sentencia = conexion.createStatement()) {

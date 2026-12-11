@@ -28,18 +28,30 @@ import java.time.LocalDate;
 
 public class ListadoController {
 
-    @FXML private TextField txtTitulo;
-    @FXML private ChoiceBox<Empresa> cmbEmpresa;
-    @FXML private ChoiceBox<String> cmbEstado;
-    @FXML private TextField txtSalarioMinimo;
-    @FXML private DatePicker dpDesde;
-    @FXML private ChoiceBox<String> cmbNuevoEstado;
-    @FXML private TableView<Oferta> tablaOfertas;
-    @FXML private TableColumn<Oferta, String> colTitulo;
-    @FXML private TableColumn<Oferta, String> colEmpresa;
-    @FXML private TableColumn<Oferta, String> colEstado;
-    @FXML private TableColumn<Oferta, LocalDate> colFecha;
-    @FXML private TableColumn<Oferta, Number> colSalario;
+    @FXML
+    private TextField txtTitulo;
+    @FXML
+    private ChoiceBox<Empresa> cmbEmpresa;
+    @FXML
+    private ChoiceBox<String> cmbEstado;
+    @FXML
+    private TextField txtSalarioMinimo;
+    @FXML
+    private DatePicker dpDesde;
+    @FXML
+    private ChoiceBox<String> cmbNuevoEstado;
+    @FXML
+    private TableView<Oferta> tablaOfertas;
+    @FXML
+    private TableColumn<Oferta, String> colTitulo;
+    @FXML
+    private TableColumn<Oferta, String> colEmpresa;
+    @FXML
+    private TableColumn<Oferta, String> colEstado;
+    @FXML
+    private TableColumn<Oferta, LocalDate> colFecha;
+    @FXML
+    private TableColumn<Oferta, Number> colSalario;
 
     private final OfertaService ofertaService = new OfertaService();
     private final EmpresaService empresaService = new EmpresaService();
