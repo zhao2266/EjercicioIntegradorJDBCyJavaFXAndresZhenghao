@@ -4,6 +4,7 @@ import com.tracker.App;
 import com.tracker.model.Empresa;
 import com.tracker.service.EmpresaService;
 import com.tracker.util.Alertas;
+import java.time.LocalDate;
 import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
@@ -14,36 +15,56 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
-import java.sql.SQLException;
-import java.time.LocalDate;
-
 public class EmpresasController {
 
-    @FXML private TableView<Empresa> tablaEmpresas;
-    @FXML private TableColumn<Empresa, String> colNombre;
-    @FXML private TableColumn<Empresa, String> colSector;
-    @FXML private TableColumn<Empresa, String> colWeb;
-    @FXML private TableColumn<Empresa, LocalDate> colRegistro;
-    @FXML private TextField txtNombre;
-    @FXML private TextField txtSector;
-    @FXML private TextField txtWeb;
-    @FXML private Button btnGuardar;
+    @FXML
+    private TableView<Empresa> tablaEmpresas;
+
+    @FXML
+    private TableColumn<Empresa, String> colNombre;
+
+    @FXML
+    private TableColumn<Empresa, String> colSector;
+
+    @FXML
+    private TableColumn<Empresa, String> colWeb;
+
+    @FXML
+    private TableColumn<Empresa, LocalDate> colRegistro;
+
+    @FXML
+    private TextField txtNombre;
+
+    @FXML
+    private TextField txtSector;
+
+    @FXML
+    private TextField txtWeb;
+
+    @FXML
+    private Button btnGuardar;
+
+    @FXML
+    private Button btnEliminar;
 
     private final EmpresaService empresaService = new EmpresaService();
     private final ObservableList<Empresa> empresas = FXCollections.observableArrayList();
 
     @FXML
     private void initialize() {
-        colNombre.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().nombre()));
-        colSector.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().sector()));
-        colWeb.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().web()));
-        colRegistro.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().fechaRegistro()));
-        tablaEmpresas.setItems(empresas);
+        colNombre.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNombre()));
+        colSector.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getSector()));
+        colWeb.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getWeb()));
+        colRegistro.setCellValueFactory(c -> new SimpleObjectProperty<>(c.getValue().getFechaRegistro()));
 
+        tablaEmpresas.setItems(empresas);
         tablaEmpresas.getSelectionModel().selectedItemProperty()
-                .addListener((observable, anterior, actual) -> mostrarEmpresa(actual));
+                .addListener((obs, oldVal, newVal) -> mostrarEmpresa(newVal));
+
         btnGuardar.disableProperty().bind(
                 txtNombre.textProperty().isEmpty().or(txtSector.textProperty().isEmpty()));
+        btnEliminar.disableProperty().bind(
+                tablaEmpresas.getSelectionModel().selectedItemProperty().isNull());
 
         cargar();
     }
@@ -51,14 +72,19 @@ public class EmpresasController {
     @FXML
     private void guardar() {
         Empresa seleccionada = tablaEmpresas.getSelectionModel().getSelectedItem();
-        int id = seleccionada == null ? 0 : seleccionada.id();
-        LocalDate registro = seleccionada == null ? LocalDate.now() : seleccionada.fechaRegistro();
+        Empresa objetivo = seleccionada != null ? seleccionada : new Empresa();
+        objetivo.setNombre(txtNombre.getText().trim());
+        objetivo.setSector(txtSector.getText().trim());
+        objetivo.setWeb(txtWeb.getText().trim());
+        if (objetivo.getFechaRegistro() == null) {
+            objetivo.setFechaRegistro(LocalDate.now());
+        }
+
         try {
-            empresaService.guardar(new Empresa(
-                    id, txtNombre.getText().trim(), txtSector.getText().trim(), txtWeb.getText().trim(), registro));
+            empresaService.guardar(objetivo);
             cargar();
             nueva();
-        } catch (IllegalArgumentException | SQLException e) {
+        } catch (RuntimeException e) {
             Alertas.error(e.getMessage());
         }
     }
@@ -73,17 +99,17 @@ public class EmpresasController {
     private void eliminar() {
         Empresa seleccionada = tablaEmpresas.getSelectionModel().getSelectedItem();
         if (seleccionada == null) {
-            Alertas.error("Selecciona una empresa de la tabla");
+            Alertas.error("Selecciona una empresa");
             return;
         }
-        if (!Alertas.confirmar("Se eliminará \"" + seleccionada.nombre() + "\" junto con sus candidaturas y entrevistas")) {
+        if (!Alertas.confirmar("Se eliminará \"" + seleccionada.getNombre() + "\" junto con sus ofertas y contactos")) {
             return;
         }
         try {
-            empresaService.borrar(seleccionada.id());
+            empresaService.borrar(seleccionada.getId());
             cargar();
             nueva();
-        } catch (SQLException e) {
+        } catch (RuntimeException e) {
             Alertas.error(e.getMessage());
         }
     }
@@ -96,7 +122,7 @@ public class EmpresasController {
     private void cargar() {
         try {
             empresas.setAll(empresaService.listar());
-        } catch (SQLException e) {
+        } catch (RuntimeException e) {
             Alertas.error(e.getMessage());
         }
     }
@@ -107,9 +133,9 @@ public class EmpresasController {
             txtSector.clear();
             txtWeb.clear();
         } else {
-            txtNombre.setText(empresa.nombre());
-            txtSector.setText(empresa.sector());
-            txtWeb.setText(empresa.web());
+            txtNombre.setText(empresa.getNombre());
+            txtSector.setText(empresa.getSector());
+            txtWeb.setText(empresa.getWeb());
         }
     }
 }

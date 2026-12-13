@@ -116,7 +116,7 @@ public class ListadoController {
                     txtTitulo.getText()
             );
             ofertas.setAll(ofertaService.listar(filtro));
-        } catch (IllegalArgumentException | RuntimeException e) {
+        } catch (RuntimeException e) {
             Alertas.error(e.getMessage());
         }
     }
@@ -213,7 +213,7 @@ public class ListadoController {
 
     @FXML
     private void irEmpresas() {
-        App.cambiarEscena("empresas.fxml");
+        App.cambiarEscena("empresas.fxml.fxml");
     }
 
     @FXML
