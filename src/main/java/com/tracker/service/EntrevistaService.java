@@ -2,33 +2,36 @@ package com.tracker.service;
 
 import com.tracker.dao.EntrevistaDao;
 import com.tracker.model.Entrevista;
-
-import java.sql.SQLException;
 import java.util.List;
 
 public class EntrevistaService {
 
     private final EntrevistaDao entrevistaDao = new EntrevistaDao();
 
-    public List<Entrevista> listarPorOferta(int idOferta) throws SQLException {
+    public List<Entrevista> listarPorOferta(int idOferta) {
         return entrevistaDao.listarPorOferta(idOferta);
     }
 
-    public void guardar(Entrevista entrevista) throws SQLException {
-        if (entrevista.fecha() == null) {
-            throw new IllegalArgumentException("La fecha es obligatoria");
+    public Entrevista guardar(Entrevista entrevista) {
+        if (entrevista == null) {
+            throw new IllegalArgumentException("La entrevista no puede ser nula");
         }
-        if (entrevista.tipo() == null || entrevista.resultado() == null) {
-            throw new IllegalArgumentException("El tipo y el resultado son obligatorios");
+        if (entrevista.getOferta() == null) {
+            throw new IllegalArgumentException("La entrevista debe estar asociada a una oferta");
         }
-        if (entrevista.id() == 0) {
-            entrevistaDao.insertar(entrevista);
-        } else {
-            entrevistaDao.actualizar(entrevista);
+        if (entrevista.getFecha() == null) {
+            throw new IllegalArgumentException("La fecha de la entrevista es obligatoria");
         }
+        if (entrevista.getTipo() == null || entrevista.getTipo().isBlank()) {
+            throw new IllegalArgumentException("El tipo de entrevista es obligatorio");
+        }
+        if (entrevista.getResultado() == null || entrevista.getResultado().isBlank()) {
+            throw new IllegalArgumentException("El resultado de la entrevista es obligatorio");
+        }
+        return entrevistaDao.guardar(entrevista);
     }
 
-    public void borrar(int id) throws SQLException {
+    public void borrar(int id) {
         entrevistaDao.borrar(id);
     }
 }
